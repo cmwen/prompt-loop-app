@@ -44,12 +44,10 @@ class ByokLlmService implements LlmService {
     required this.apiKey,
     required this.provider,
     this.model,
-    ChatOpenAI? openAiClient,
-    ChatGoogleGenerativeAI? googleClient,
-    ChatAnthropic? anthropicClient,
-  }) : _openAiClient = openAiClient,
-       _googleClient = googleClient,
-       _anthropicClient = anthropicClient;
+    this._openAiClient,
+    this._googleClient,
+    this._anthropicClient,
+  });
 
   /// Creates a ByokLlmService with the appropriate client for the provider.
   factory ByokLlmService({
@@ -162,7 +160,7 @@ class ByokLlmService implements LlmService {
         'Rate limited. Please try again later.',
       );
     } on google_ai.ApiException catch (e) {
-      return _handleApiError(e.code, e.message);
+      return _handleApiError(e.statusCode, e.message);
     } on openai.OpenAIClientException catch (e) {
       return _handleApiError(e.code, e.message);
     } on anthropic.AnthropicClientException catch (e) {

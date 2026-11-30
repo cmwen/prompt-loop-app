@@ -33,7 +33,7 @@ class ShareService {
 
   /// Share text to other apps (e.g., prompt to LLM apps)
   static Future<void> shareText(String text, {String? subject}) async {
-    await Share.share(text, subject: subject ?? 'Prompt from Prompt Loop');
+    await shareTextWithResult(text, subject: subject);
   }
 
   /// Share text with a dialog that shows available apps
@@ -41,9 +41,8 @@ class ShareService {
     String text, {
     String? subject,
   }) async {
-    return await Share.share(
-      text,
-      subject: subject ?? 'Prompt from Prompt Loop',
+    return SharePlus.instance.share(
+      ShareParams(text: text, subject: subject ?? 'Prompt from Prompt Loop'),
     );
   }
 

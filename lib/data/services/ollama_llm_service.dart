@@ -16,10 +16,9 @@ class OllamaLlmService implements LlmService {
 
   OllamaLlmService({
     required String baseUrl,
-    required String model,
+    required this._model,
     Duration timeout = const Duration(seconds: 120),
-  }) : _client = OllamaClient(baseUrl: baseUrl, timeout: timeout),
-       _model = model;
+  }) : _client = OllamaClient(baseUrl: baseUrl, timeout: timeout);
 
   @override
   String get modeName => 'Ollama ($_model)';
