@@ -5,7 +5,7 @@ publish_to: 'none'
 version: 1.0.8+10
 
 environment:
-  sdk: ^3.10.1
+  sdk: ^3.12.0
 
 dependencies:
   flutter:
@@ -54,7 +54,7 @@ dependencies:
 
   # Sharing
   share_plus: ^13.1.0
-  receive_sharing_intent: ^1.8.1
+  receive_sharing_intent: 1.8.1 # 1.9 requires Android SDK 37 and AGP 9
   
   # App Info
   package_info_plus: ^10.1.0
