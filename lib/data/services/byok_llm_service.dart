@@ -162,7 +162,7 @@ class ByokLlmService implements LlmService {
         'Rate limited. Please try again later.',
       );
     } on google_ai.ApiException catch (e) {
-      return _handleApiError(e.code, e.message);
+      return _handleApiError(e.statusCode, e.message);
     } on openai.OpenAIClientException catch (e) {
       return _handleApiError(e.code, e.message);
     } on anthropic.AnthropicClientException catch (e) {
