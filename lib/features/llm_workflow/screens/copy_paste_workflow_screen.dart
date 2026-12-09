@@ -390,7 +390,9 @@ class _CopyPasteWorkflowScreenState
     if (_currentPrompt == null) return;
 
     try {
-      await Share.share(_currentPrompt!, subject: 'Practice Task Prompt');
+      await SharePlus.instance.share(
+        ShareParams(text: _currentPrompt!, subject: 'Practice Task Prompt'),
+      );
       setState(() => _isPromptCopied = true);
     } catch (e) {
       if (mounted) {

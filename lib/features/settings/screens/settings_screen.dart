@@ -63,7 +63,6 @@ class SettingsScreen extends ConsumerWidget {
                         ...LlmMode.values.map(
                           (mode) => SizedBox(
                             child: RadioListTile<LlmMode>(
-                              // ignore: deprecated_member_use
                               title: Text(mode.displayName),
                               subtitle: Text(
                                 mode == LlmMode.copyPaste
@@ -71,6 +70,7 @@ class SettingsScreen extends ConsumerWidget {
                                     : 'Use local Ollama server for AI integration',
                               ),
                               value: mode,
+                              // ignore: deprecated_member_use
                               groupValue: settingsData.llmMode,
                               // ignore: deprecated_member_use
                               onChanged: (value) {
@@ -145,10 +145,10 @@ class SettingsScreen extends ConsumerWidget {
                         ...AppThemeMode.values.map(
                           (mode) => SizedBox(
                             child: RadioListTile<AppThemeMode>(
-                              // ignore: deprecated_member_use
                               title: Text(mode.displayName),
                               subtitle: Text(mode.description),
                               value: mode,
+                              // ignore: deprecated_member_use
                               groupValue: settingsData.themeMode,
                               // ignore: deprecated_member_use
                               onChanged: (value) {
@@ -516,11 +516,13 @@ class SettingsScreen extends ConsumerWidget {
       }
 
       // Share the file
-      await Share.shareXFiles(
-        [XFile(file.path)],
-        subject: 'Prompt Loop Data Export',
-        text:
-            'Your Prompt Loop data export from ${DateFormat('yyyy-MM-dd').format(DateTime.now())}',
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [XFile(file.path)],
+          subject: 'Prompt Loop Data Export',
+          text:
+              'Your Prompt Loop data export from ${DateFormat('yyyy-MM-dd').format(DateTime.now())}',
+        ),
       );
 
       if (context.mounted) {
